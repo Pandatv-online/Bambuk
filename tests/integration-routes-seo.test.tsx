@@ -58,8 +58,22 @@ const loadBrowserQaJourneyConfig = async (): Promise<BrowserQaJourneyConfig> => 
   return qaHarness.browserQaJourneyConfig as BrowserQaJourneyConfig;
 };
 
+const jsonLdPattern = /<script type="application\/ld\+json">(.*?)<\/script>/gsu;
+
+// Structured data is checked by its text values: JSON brackets are syntax, not placeholders.
+const jsonLdText = (value: unknown): readonly string[] => {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(jsonLdText);
+  return value && typeof value === "object"
+    ? Object.values(value).flatMap(jsonLdText)
+    : [];
+};
+
 const visitorCopy = (html: string): string => [
-  html.replace(/<[^>]*>/gu, " "),
+  html.replace(jsonLdPattern, " ").replace(/<[^>]*>/gu, " "),
+  ...[...html.matchAll(jsonLdPattern)].flatMap((match) =>
+    jsonLdText(JSON.parse(match[1] ?? "null")),
+  ),
   ...[...html.matchAll(/\s(?:alt|aria-label|title|placeholder)=(?:"([^"]*)"|'([^']*)')/giu)]
     .map((match) => match[1] ?? match[2] ?? ""),
 ].join(" ");

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { BreadcrumbStructuredData } from "@/components/seo";
 import { Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { getPrivacyNoticeByPath } from "@/data/privacy";
 import { createPageMetadata } from "@/lib/seo";
@@ -31,6 +32,14 @@ export default function PrivacyPolicyPage() {
 
   return (
     <main>
+      <BreadcrumbStructuredData
+        trail={[
+          {
+            label: registeredPrivacyNotice.title,
+            href: registeredPrivacyNotice.path,
+          },
+        ]}
+      />
       <Section tone="cream">
         <Container>
           <nav aria-label="Murupolku" className={styles.breadcrumbs}>

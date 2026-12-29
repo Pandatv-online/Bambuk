@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 import { CatalogProductCard } from "@/components/catalog/listing";
+import { FaqList } from "@/components/content";
 import { GalleryExperience } from "@/components/gallery";
 import { ResponsiveMedia } from "@/components/media";
+import { StructuredData } from "@/components/seo";
 import {
   Button,
   CallToAction,
@@ -24,8 +26,10 @@ import {
   gallerySceneFilters,
   getHomepageGalleryPresentationItems,
 } from "@/data/gallery";
+import { faqPagePath, getHomepageFaqItems } from "@/data/homepage-faq";
 import { getCatalogCategoryPath } from "@/lib/catalog/query";
 import { createPageMetadata } from "@/lib/seo";
+import { createHomepageJsonLd } from "@/lib/structured-data";
 
 const homepageCategories = catalogCategories.flatMap((category) => {
   if (category.parentId !== "0") return [];
@@ -39,6 +43,7 @@ const homepageCategories = catalogCategories.flatMap((category) => {
 });
 const homepageProducts = getQuoteEligibleCatalogProducts().slice(0, 5);
 const homepageGuides = getPublishedInformationPages().slice(0, 3);
+const homepageFaqItems = getHomepageFaqItems();
 
 const homepageIsIndexable = homepageContent.status === "published";
 export const metadata: Metadata = createPageMetadata({
@@ -52,6 +57,15 @@ export const metadata: Metadata = createPageMetadata({
 export default function FinnishHomepage() {
   return (
     <main className="home-page">
+      <StructuredData
+        nodes={createHomepageJsonLd(
+          {
+            title: homepageContent.title,
+            description: homepageContent.metaDescription,
+          },
+          homepageFaqItems,
+        )}
+      />
       <section id="alku" className="home-hero" aria-labelledby="home-title">
         <ResponsiveMedia
           className="home-hero__media"
@@ -248,6 +262,21 @@ export default function FinnishHomepage() {
               </article>
             ))}
           </div>
+        </Container>
+      </Section>
+
+      <Section id="kysymykset" tone="cream">
+        <Container>
+          <header className="home-section-heading">
+            <Eyebrow>{homepageContent.faq.eyebrow}</Eyebrow>
+            <Heading as="h2" size="page">
+              {homepageContent.faq.heading}
+            </Heading>
+          </header>
+          <FaqList items={homepageFaqItems} />
+          <Button href={faqPagePath} variant="text">
+            {homepageContent.faq.linkLabel}
+          </Button>
         </Container>
       </Section>
 

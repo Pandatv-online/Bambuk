@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { GalleryExperience } from "@/components/gallery";
 import { Breadcrumbs } from "@/components/navigation";
+import { BreadcrumbStructuredData } from "@/components/seo";
 import { Container, Eyebrow, Heading, Section } from "@/components/ui";
 import {
   galleryPage,
@@ -26,6 +27,9 @@ export const metadata: Metadata = createPageMetadata({
 export default function GalleryPage() {
   return (
     <main className={styles.page}>
+      <BreadcrumbStructuredData
+        trail={[{ label: "Galleria", href: "/fi/galleria" }]}
+      />
       <Section className={styles.hero} tone="cream">
         <Container>
           <Breadcrumbs currentPath="/fi/galleria" />

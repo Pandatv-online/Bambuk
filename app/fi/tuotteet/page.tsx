@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { CatalogShell } from "@/components/catalog/listing";
+import { BreadcrumbStructuredData } from "@/components/seo";
 import { Container, Heading } from "@/components/ui";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -34,6 +35,9 @@ export default async function FinnishCatalogPage({
 
   return (
     <main className={styles.page}>
+      <BreadcrumbStructuredData
+        trail={[{ label: "Tuotteet", href: "/fi/tuotteet" }]}
+      />
       <Container>
         <nav aria-label="Murupolku" className={styles.breadcrumb}>
           <a href="/fi">Koti</a> <span aria-hidden="true">/</span> <span aria-current="page">Tuotteet</span>

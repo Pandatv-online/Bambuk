@@ -7,6 +7,7 @@ import {
   ProductDetailPage,
   resolveCatalogRoute,
 } from "@/components/catalog/product";
+import { BreadcrumbStructuredData } from "@/components/seo";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -57,9 +58,22 @@ export default async function FinnishCatalogCatchAllPage({
   const route = resolveCatalogRoute(segments);
   if (!route) notFound();
 
-  return route.kind === "product" ? (
-    <ProductDetailPage route={route} />
-  ) : (
-    <CategoryDetailPage route={route} />
+  return (
+    <>
+      <BreadcrumbStructuredData
+        trail={[
+          { label: "Tuotteet", href: "/fi/tuotteet" },
+          ...route.breadcrumbs,
+          ...(route.kind === "product"
+            ? [{ label: route.product.nameFi ?? "Tuote", href: route.path }]
+            : []),
+        ]}
+      />
+      {route.kind === "product" ? (
+        <ProductDetailPage route={route} />
+      ) : (
+        <CategoryDetailPage route={route} />
+      )}
+    </>
   );
 }

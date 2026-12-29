@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SampleRequestForm } from "@/components/forms";
+import { BreadcrumbStructuredData } from "@/components/seo";
 import { Container, Heading, Section } from "@/components/ui";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -34,6 +35,9 @@ export default async function SampleRequestPage({
 
   return (
     <main>
+      <BreadcrumbStructuredData
+        trail={[{ label: "Tilaa mallipala", href: "/fi/tilaa-mallipala" }]}
+      />
       <Section tone="cream">
         <Container>
           <nav aria-label="Murupolku" className={styles.breadcrumbs}>

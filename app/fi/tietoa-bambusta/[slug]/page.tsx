@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { InformationArticle } from "@/components/content";
+import { StructuredData } from "@/components/seo";
 import {
   getPublishedInformationPageBySlug,
   getPublishedInformationPages,
 } from "@/data/content";
+import { faqPagePath, getGuideFaqItems } from "@/data/homepage-faq";
 import { createPageMetadata } from "@/lib/seo";
+import {
+  createBreadcrumbJsonLd,
+  createFaqJsonLd,
+} from "@/lib/structured-data";
 
 type InformationPageProps = Readonly<{
   params: Promise<{ slug: string }>;
@@ -41,11 +47,24 @@ export default async function InformationPage({ params }: InformationPageProps) 
   if (!page) notFound();
 
   return (
-    <InformationArticle
-      page={page}
-      relatedPages={getPublishedInformationPages().filter(
-        (candidate) => candidate.slug !== page.slug,
-      )}
-    />
+    <>
+      <StructuredData
+        nodes={[
+          createBreadcrumbJsonLd([
+            { label: "Tietoa bambusta", href: "/fi/tietoa-bambusta" },
+            { label: page.title, href: page.path },
+          ]),
+          ...(page.path === faqPagePath
+            ? [createFaqJsonLd(getGuideFaqItems(), page.path)]
+            : []),
+        ]}
+      />
+      <InformationArticle
+        page={page}
+        relatedPages={getPublishedInformationPages().filter(
+          (candidate) => candidate.slug !== page.slug,
+        )}
+      />
+    </>
   );
 }

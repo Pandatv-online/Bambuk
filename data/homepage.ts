@@ -176,6 +176,11 @@ export const homepageContent: HomepageContent = {
       },
     ],
   },
+  faq: {
+    eyebrow: "Usein kysyttyä",
+    heading: "Kysymyksiä ja vastauksia",
+    linkLabel: "Lisää kysymyksiä bambulattioista",
+  },
   finalCta: {
     title: "Kerro meille kohteestasi",
     body:

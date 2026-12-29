@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BreadcrumbStructuredData } from "@/components/seo";
 import { Container, Eyebrow, Heading, Notice, Section } from "@/components/ui";
 import type {
   PublishedInformationHub,
@@ -16,6 +17,9 @@ export type InformationHubProps = Readonly<{
 export function InformationHubView({ hub, pages }: InformationHubProps) {
   return (
     <main className={styles.page}>
+      <BreadcrumbStructuredData
+        trail={[{ label: "Tietoa bambusta", href: hub.path }]}
+      />
       <Container>
         <nav className={styles.breadcrumbs} aria-label="Murupolku">
           <ol>

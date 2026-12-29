@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { QuoteForm } from "@/components/forms";
+import { BreadcrumbStructuredData } from "@/components/seo";
 import { Container, Heading, Section } from "@/components/ui";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -39,6 +40,9 @@ export default async function QuotePage({
 
   return (
     <main>
+      <BreadcrumbStructuredData
+        trail={[{ label: "Pyydä tarjous", href: "/fi/pyyda-tarjous" }]}
+      />
       <Section tone="cream">
         <Container>
           <nav aria-label="Murupolku" className={styles.breadcrumbs}>

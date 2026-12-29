@@ -151,6 +151,11 @@ export type HomepageContent = Readonly<{
       }>;
     }>[];
   }>;
+  faq: Readonly<{
+    eyebrow: string;
+    heading: string;
+    linkLabel: string;
+  }>;
   finalCta: Readonly<{
     title: string;
     body: string;
